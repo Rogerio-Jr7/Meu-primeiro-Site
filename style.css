@@ -13,6 +13,8 @@ body {
   align-items: center;
   min-height: 100vh;
   padding: 20px;
+  /* Transição suave ao alternar entre claro e escuro */
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 main {
@@ -22,7 +24,11 @@ main {
   padding: 32px 24px;
   border-radius: 16px;
   text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.06);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  /* Animação sutil de entrada ao abrir a página */
+  animation: fadeInUp 0.5s ease-out;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
 header img {
@@ -32,6 +38,13 @@ header img {
   border: 3px solid #38bdf8;
   object-fit: cover;
   margin-bottom: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.35s ease;
+}
+
+/* Efeito ao passar o mouse na foto */
+header img:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
 }
 
 header h1 {
@@ -43,6 +56,7 @@ header p {
   font-size: 0.9rem;
   color: #94a3b8;
   margin-bottom: 24px;
+  transition: color 0.35s ease;
 }
 
 section h2 {
@@ -62,15 +76,21 @@ ul li a {
   color: #f8fafc;
   text-decoration: none;
   padding: 14px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-weight: 600;
-  transition: background-color 0.2s, transform 0.2s;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
 }
 
 ul li a:hover {
   background-color: #38bdf8;
   color: #0f172a;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(56, 189, 248, 0.25);
+}
+
+/* Efeito de "afundar" levemente ao clicar no link */
+ul li a:active {
+  transform: translateY(0);
 }
 
 footer {
@@ -78,6 +98,7 @@ footer {
   font-size: 0.8rem;
   color: #64748b;
 }
+
 /* Estilo do botão de tema */
 #toggle-theme {
   background-color: transparent;
@@ -89,12 +110,17 @@ footer {
   font-size: 0.85rem;
   font-weight: 600;
   margin-bottom: 24px;
-  transition: all 0.2s;
+  transition: all 0.25s ease;
 }
 
 #toggle-theme:hover {
   background-color: #38bdf8;
   color: #0f172a;
+  transform: scale(1.04);
+}
+
+#toggle-theme:active {
+  transform: scale(0.97);
 }
 
 /* Cores quando o Modo Claro estiver ativo */
@@ -105,7 +131,16 @@ body.light {
 
 body.light main {
   background-color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.06);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+body.light header img {
+  border-color: #0284c7;
+}
+
+body.light header img:hover {
+  box-shadow: 0 0 18px rgba(2, 132, 199, 0.35);
 }
 
 body.light header p {
@@ -120,6 +155,7 @@ body.light ul li a {
 body.light ul li a:hover {
   background-color: #0284c7;
   color: #ffffff;
+  box-shadow: 0 6px 15px rgba(2, 132, 199, 0.25);
 }
 
 body.light #toggle-theme {
@@ -130,4 +166,16 @@ body.light #toggle-theme {
 body.light #toggle-theme:hover {
   background-color: #0284c7;
   color: #ffffff;
+}
+
+/* Animação de entrada suave do cartão */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
